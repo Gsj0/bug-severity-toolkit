@@ -1,0 +1,11 @@
+{
+  "name": "bug-severity-toolkit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Severity and priority triage for bug reports, with a lint for reports that cannot be acted on",
+  "scripts": {
+    "triage": "node src/cli.mjs data/bugs.json",
+    "test": "node --test test/*.test.mjs"
+  }
+}
