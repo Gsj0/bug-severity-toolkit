@@ -1,0 +1,132 @@
+{
+  "bugs": [
+    {
+      "id": "B-01",
+      "title": "Refund button charges the card a second time",
+      "impact": "money",
+      "scope": "some",
+      "frequency": "often",
+      "workaround": "none",
+      "steps": [
+        "Sign in",
+        "Open an order that was refunded",
+        "Press Refund again"
+      ],
+      "expected": "The button is disabled for refunded orders",
+      "actual": "A second charge of the full amount appears on the card",
+      "environment": "Swag Labs demo, Chrome 120, test account",
+      "evidence": "request id 8f21c9"
+    },
+    {
+      "id": "B-02",
+      "title": "Cart badge shows 0 after adding an item",
+      "impact": "broken-flow",
+      "scope": "all",
+      "frequency": "always",
+      "workaround": "awkward",
+      "steps": [
+        "Add any item",
+        "Look at the cart badge"
+      ],
+      "expected": "The badge shows 1",
+      "actual": "The badge stays at 0 until the page is reloaded",
+      "environment": "Swag Labs demo, iPhone 12 profile",
+      "evidence": "screenshot cart-badge.png"
+    },
+    {
+      "id": "B-03",
+      "title": "Order confirmation email leaks the previous customer's address",
+      "impact": "data-loss",
+      "scope": "one",
+      "frequency": "sometimes",
+      "workaround": "none",
+      "steps": [
+        "Place an order with a new account",
+        "Open the confirmation email"
+      ],
+      "expected": "Only my address appears",
+      "actual": "The email footer shows another customer's email address",
+      "environment": "Swag Labs demo, test order",
+      "evidence": "email forwarded to the team"
+    },
+    {
+      "id": "B-04",
+      "title": "Checkout page is slow",
+      "impact": "degraded",
+      "scope": "all",
+      "frequency": "always",
+      "workaround": "easy",
+      "steps": [
+        "Open checkout"
+      ],
+      "expected": "Loads in under a second",
+      "actual": "Takes 4.5 seconds with a cold cache",
+      "environment": "Swag Labs demo, desktop Chrome",
+      "evidence": "timing log"
+    },
+    {
+      "id": "B-05",
+      "title": "Footer link colour is off by one shade",
+      "impact": "cosmetic",
+      "scope": "all",
+      "frequency": "always",
+      "workaround": "easy",
+      "steps": [
+        "Scroll to the footer"
+      ],
+      "expected": "#555555",
+      "actual": "#5a5a5a",
+      "environment": "Swag Labs demo, Chrome",
+      "evidence": "colour picker screenshot"
+    },
+    {
+      "id": "B-06",
+      "title": "Session stays valid after logout",
+      "impact": "security",
+      "scope": "one",
+      "frequency": "always",
+      "workaround": "none",
+      "steps": [
+        "Log in",
+        "Log out",
+        "Replay the last authenticated request"
+      ],
+      "expected": "The request is rejected",
+      "actual": "The request still returns 200 for 15 minutes",
+      "environment": "Swag Labs demo API",
+      "evidence": "request log"
+    },
+    {
+      "id": "B-07",
+      "title": "Login",
+      "impact": "outage",
+      "scope": "some",
+      "frequency": "often",
+      "workaround": "none",
+      "steps": [
+        "Try to log in"
+      ],
+      "expected": "Login works",
+      "actual": "Does not work",
+      "environment": "Swag Labs demo",
+      "evidence": ""
+    },
+    {
+      "id": "B-08",
+      "title": "Sort by price ignores the decimal",
+      "impact": "degraded",
+      "scope": "many",
+      "frequency": "sometimes",
+      "workaround": "easy",
+      "steps": [
+        "Open the catalogue",
+        "Sort by price low to high"
+      ],
+      "expected": "$9.99 before $10.00",
+      "actual": "$10.00 before $9.99",
+      "environment": "Swag Labs demo, Chrome",
+      "evidence": "screenshot sort.png",
+      "severity": "S1"
+    }
+  ]
+}
