@@ -76,5 +76,8 @@ npm run triage  # reads data/bugs.json, writes results/triage.md
 
 ## Links
 
+- X post: https://x.com/usifZcs/status/2135325467343556769
+- Bluesky post: https://bsky.app/profile/usifz.bsky.social/post/3n5auqbrzos2o
+- Write-up: https://dev.to/usifz/severity-is-a-floor-not-a-sum-45k
 - Repository: https://github.com/Gsj0/bug-severity-toolkit
 - Tags: #QA #Testing #BugReports #Triage
